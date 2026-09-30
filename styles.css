@@ -715,13 +715,23 @@ body {
 }
 
 .aws-color { color: var(--accent-aws); }
+.ai-color { color: #38bdf8; }
+.pytorch-color { color: #ee4c2c; }
 .laravel-color { color: #ff2d20; }
 .vue-color { color: #41b883; }
+.react-color { color: #61dafb; }
+.astro-color { color: #ff5d01; }
+.angular-color { color: #dd0031; }
+.ionic-color { color: #3880ff; }
 .node-color { color: #68a063; }
 .python-color { color: #3776ab; }
 .js-color { color: #f7df1e; }
 .flutter-color { color: #02569b; }
+.whatsapp-color { color: #25d366; }
+.threejs-color { color: #e5e7eb; }
 .db-color { color: #00758f; }
+.mssql-color { color: #cc292b; }
+.docker-color { color: #2496ed; }
 .devops-color { color: #818cf8; }
 .iot-color { color: #c084fc; }
 
@@ -764,6 +774,22 @@ body {
     padding: 0.25rem 0.75rem;
     border-radius: var(--radius-full);
     margin-bottom: 1rem;
+}
+
+.case-badge.ai-badge {
+    color: var(--accent-cyan);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.case-badge.fintech-badge {
+    color: var(--accent-vue);
+    background: rgba(16, 185, 129, 0.12);
+}
+
+.case-badge.health-badge {
+    color: var(--accent-purple);
+    background: rgba(192, 132, 252, 0.12);
 }
 
 .case-title {

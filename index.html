@@ -1,56 +1,52 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>José D'lucas | Cloud & AI Solutions Architect | Senior Full Stack Engineer</title>
-    <meta name="description" content="Portfolio de José D'lucas - Cloud & AI Solutions Architect y Senior Full Stack Engineer con más de 12 años de trayectoria diseñando y desplegando soluciones de alto impacto con AWS Serverless, AI Agents, RAG, Laravel, Node.js y Vue.js.">
-    
-    <!-- Google Fonts -->
+    <title>José D'lucas | Senior Serverless &amp; Full Stack Developer</title>
+    <meta name="description" content="Portafolio de José D'lucas — Senior Serverless &amp; Full Stack Developer con +12 años construyendo plataformas con AWS Lambda, AI Agents, RAG, Laravel, Node.js y Vue.js.">
+
+    <!-- Google Fonts: Inter & IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <!-- Stylesheet -->
     <link rel="stylesheet" href="styles.css">
-    
+
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-    <!-- Background Animated Canvas -->
-    <canvas id="cloud-canvas"></canvas>
-
     <!-- Header & Navigation -->
     <header class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#hero" class="logo">
-                <span class="logo-accent">&lt;</span>JDL<span class="logo-accent">/&gt;</span>
-                <span class="logo-sub">Cloud & AI Architect</span>
+        <div class="container nav-container">
+            <a href="#perfil" class="brand" aria-label="José D'lucas - Inicio">
+                <span class="brand-name">José D'lucas</span>
+                <span class="brand-dot" aria-hidden="true"></span>
             </a>
 
-            <nav class="nav-links" id="nav-links">
-                <a href="#hero" class="nav-link active" data-i18n="nav_home">Inicio</a>
-                <a href="#about" class="nav-link" data-i18n="nav_about">Sobre Mí</a>
-                <a href="#skills" class="nav-link" data-i18n="nav_skills">Habilidades</a>
-                <a href="#experience" class="nav-link" data-i18n="nav_exp">Experiencia</a>
-                <a href="#impact" class="nav-link" data-i18n="nav_impact">Impacto</a>
-                <a href="#contact" class="nav-link" data-i18n="nav_contact">Contacto</a>
+            <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
+                <a href="#perfil" class="nav-link active" data-i18n="nav_profile">Perfil</a>
+                <a href="#casos" class="nav-link" data-i18n="nav_cases">Casos</a>
+                <a href="#experiencia" class="nav-link" data-i18n="nav_exp">Experiencia</a>
+                <a href="#stack" class="nav-link" data-i18n="nav_stack">Stack</a>
+                <a href="#contacto" class="nav-link" data-i18n="nav_contact">Contacto</a>
             </nav>
 
             <div class="nav-actions">
-                <!-- Language Toggle Button -->
-                <div class="lang-switch-container">
-                    <button id="lang-toggle" class="lang-toggle-btn" aria-label="Cambiar Idioma">
-                        <span class="lang-option lang-es active">ES</span>
-                        <span class="lang-divider">/</span>
-                        <span class="lang-option lang-en">EN</span>
-                    </button>
-                </div>
+                <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Cambiar idioma ES / EN">
+                    <span class="lang-option lang-es active">ES</span>
+                    <span class="lang-sep">/</span>
+                    <span class="lang-option lang-en">EN</span>
+                </button>
 
-                <a href="#contact" class="btn btn-primary btn-sm hide-mobile" data-i18n="btn_hire">Contratarme</a>
+                <a href="cv/Jose_Dlucas_CV_ES.pdf" download="Jose_Dlucas_CV_ES.pdf" id="download-cv-btn" class="btn btn-outline btn-sm hide-mobile">
+                    <i data-lucide="file-down"></i>
+                    <span data-i18n="btn_cv">Descargar CV</span>
+                </a>
 
-                <button class="mobile-toggle" id="mobile-toggle" aria-label="Menu">
+                <button class="mobile-toggle" id="mobile-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
                     <i data-lucide="menu"></i>
                 </button>
             </div>
@@ -58,882 +54,627 @@
     </header>
 
     <main>
-        <!-- Hero Section -->
-        <section id="hero" class="hero-section">
-            <div class="hero-glow hero-glow-1"></div>
-            <div class="hero-glow hero-glow-2"></div>
-            
-            <div class="container hero-content">
-                <div class="hero-badge-wrapper">
-                    <div class="status-pill">
-                        <span class="status-dot"></span>
-                        <span data-i18n="hero_status">Disponible para roles Senior, Cloud Architect & AI Solutions</span>
-                    </div>
-                </div>
-
-                <h1 class="hero-title">
-                    <span class="greeting" data-i18n="hero_greeting">Hola, soy</span>
-                    <span class="name-gradient">José D'lucas</span>
-                </h1>
-
-                <div class="hero-subtitle">
-                    <span class="typing-prefix" data-i18n="hero_role_prefix">Especialista en</span>
-                    <span class="typing-text" id="typing-element">Cloud & AI Solutions Architect</span>
-                </div>
-
-                <p class="hero-description" data-i18n="hero_bio">
-                    Cloud & AI Solutions Architect y Desarrollador Full Stack Senior con <strong>+12 años de trayectoria</strong> construyendo plataformas de alto rendimiento. Especializado en <strong>Orquestación de AI Agents, RAG, arquitecturas Event-Driven en AWS Serverless</strong> (Lambda, API Gateway, SQS, Step Functions) y stacks con <strong>Laravel, Node.js y Vue.js</strong>, optimizando la operatividad empresarial hasta en un <strong>35%</strong>.
-                </p>
-
-                <!-- Hero Action Buttons -->
-                <div class="hero-cta">
-                    <a href="#experience" class="btn btn-primary btn-lg">
-                        <i data-lucide="briefcase"></i>
-                        <span data-i18n="btn_view_work">Ver Trayectoria</span>
-                    </a>
-                    <a href="#contact" class="btn btn-glass btn-lg">
-                        <i data-lucide="send"></i>
-                        <span data-i18n="btn_contact_me">Contactar Ahora</span>
-                    </a>
-                    <a href="https://www.linkedin.com/in/josedlucasdev" target="_blank" rel="noopener" class="btn btn-icon btn-lg" title="LinkedIn">
-                        <i data-lucide="linkedin"></i>
-                    </a>
-                    <a href="mailto:jsdlcs266@gmail.com" class="btn btn-icon btn-lg" title="Email">
-                        <i data-lucide="mail"></i>
-                    </a>
-                </div>
-
-                <!-- Metric Highlights Cards -->
-                <div class="hero-metrics-grid">
-                    <div class="metric-card">
-                        <div class="metric-icon"><i data-lucide="award"></i></div>
-                        <div class="metric-number" data-target="12">+12</div>
-                        <div class="metric-label" data-i18n="metric_years">Años de Experiencia</div>
-                    </div>
-                    <div class="metric-card highlight-card">
-                        <div class="metric-icon"><i data-lucide="trending-down"></i></div>
-                        <div class="metric-number" data-target="85">-85%</div>
-                        <div class="metric-label" data-i18n="metric_backlog">Backlog de Tickets</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-icon"><i data-lucide="zap"></i></div>
-                        <div class="metric-number" data-target="40">+40%</div>
-                        <div class="metric-label" data-i18n="metric_efficiency">Eficiencia en Respuestas</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-icon"><i data-lucide="cloud"></i></div>
-                        <div class="metric-number" data-target="35">35%</div>
-                        <div class="metric-label" data-i18n="metric_ops">Optimización Operativa</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="scroll-down-indicator">
-                <a href="#about" aria-label="Scroll Down">
-                    <i data-lucide="chevron-down"></i>
-                </a>
-            </div>
-        </section>
-
-        <!-- About Section -->
-        <section id="about" class="section about-section">
+        <!-- Hero / Perfil -->
+        <section id="perfil" class="hero-section">
             <div class="container">
-                <div class="section-header">
-                    <span class="section-tag" data-i18n="tag_about">// Perfil Profesional</span>
-                    <h2 class="section-title" data-i18n="title_about">Arquitectura Resiliente, Cloud & AI</h2>
-                    <div class="title-underline"></div>
-                </div>
+                <div class="hero-grid">
+                    <!-- Left Column -->
+                    <div class="hero-copy">
+                        <div class="status-pill">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span data-i18n="hero_status">DISPONIBLE · ROLES SENIOR SERVERLESS &amp; FULL STACK</span>
+                        </div>
 
-                <div class="about-grid">
-                    <div class="about-bio-card glass-panel">
-                        <h3 class="bio-heading" data-i18n="about_heading">Extracto & Visión Técnica</h3>
-                        <p class="bio-text" data-i18n="about_p1">
-                            Mi enfoque combina el desarrollo de software de vanguardia con la arquitectura de infraestructura eficiente y la inteligencia artificial aplicada. 
-                            Me especializo en la construcción de ecosistemas Cloud-Native y Serverless utilizando AWS (Lambda, API Gateway, SQS, Step Functions, Cognito, SES, S3) y la orquestación de AI Agents y arquitecturas RAG para crear aplicaciones robustas que escalan automáticamente según la demanda del negocio.
-                        </p>
-                        <p class="bio-text" data-i18n="about_p2">
-                            Más allá del código, me apasiona liderar equipos multidisciplinarios bajo una cultura de proactividad, metodologías ágiles (Scrum) e innovación continua. Mi objetivo es transformar desafíos técnicos complejos y procesos no estructurados en ventajas competitivas medibles que impulsen el crecimiento de la organización.
+                        <h1 class="hero-title">José D'lucas</h1>
+                        <p class="hero-role" data-i18n="hero_role">
+                            Senior Serverless &amp; Full Stack Developer
                         </p>
 
-                        <div class="contact-quick-list">
-                            <div class="quick-item">
-                                <i data-lucide="map-pin"></i>
-                                <span>Maracay, Edo. Aragua, Venezuela (Remote Ready)</span>
+                        <p class="hero-bio" data-i18n-html="hero_bio">
+                            Más de <strong>12 años</strong> diseñando ecosistemas <strong>AWS Serverless</strong>, orquestación de <strong>AI Agents &amp; RAG</strong> y plataformas de alto rendimiento con <strong>Laravel, Node.js y Vue.js</strong>, optimizando operaciones empresariales hasta en un <strong>35%</strong>.
+                        </p>
+
+                        <div class="hero-cta">
+                            <a href="#experiencia" class="btn btn-amber">
+                                <span data-i18n="btn_view_work">Ver trayectoria</span>
+                                <i data-lucide="arrow-right"></i>
+                            </a>
+                            <a href="#contacto" class="btn btn-outline">
+                                <span data-i18n="btn_contact">Contactar</span>
+                            </a>
+                            <a href="cv/Jose_Dlucas_CV_ES.pdf" download="Jose_Dlucas_CV_ES.pdf" id="download-cv-mobile" class="btn btn-outline show-mobile-only">
+                                <i data-lucide="file-down"></i>
+                                <span data-i18n="btn_cv">Descargar CV</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Profile Card with Live GitHub Avatar -->
+                    <aside class="profile-card" aria-label="Resumen de perfil">
+                        <div class="profile-top">
+                            <div class="avatar-frame" id="avatar-frame">
+                                <img
+                                    src="https://avatars.githubusercontent.com/u/11862290?s=400"
+                                    alt="Foto de perfil de José D'lucas"
+                                    class="avatar-img"
+                                    id="github-avatar"
+                                    width="88"
+                                    height="88"
+                                    loading="eager"
+                                    decoding="async"
+                                >
+                                <span class="avatar-fallback" aria-hidden="true">JD</span>
                             </div>
-                            <div class="quick-item">
+                            <div class="profile-meta">
+                                <span class="profile-handle">@josedlucasdev</span>
+                                <span class="profile-location">
+                                    <i data-lucide="map-pin"></i>
+                                    Maracay, VE · Remote (GMT-4)
+                                </span>
+                                <span class="profile-lang" data-i18n="profile_languages">ES: Nativo · EN: Técnico / Básico</span>
+                            </div>
+                        </div>
+
+                        <div class="profile-divider"></div>
+
+                        <div class="profile-focus">
+                            <span class="micro-label" data-i18n="profile_focus_label">Especialidades</span>
+                            <div class="focus-chips">
+                                <span class="chip">AWS Serverless</span>
+                                <span class="chip">Lambda &amp; Step Functions</span>
+                                <span class="chip">AI Agents &amp; RAG</span>
+                                <span class="chip">Laravel &amp; Node.js</span>
+                                <span class="chip">Vue 3 &amp; React</span>
+                                <span class="chip">Python &amp; FastAPI</span>
+                                <span class="chip">REST APIs &amp; SQS</span>
+                                <span class="chip">SQL Server &amp; DynamoDB</span>
+                                <span class="chip">Flutter &amp; Ionic</span>
+                            </div>
+                        </div>
+
+                        <div class="profile-divider"></div>
+
+                        <div class="profile-links">
+                            <a href="https://www.linkedin.com/in/josedlucasdev" target="_blank" rel="noopener noreferrer" class="profile-link">
+                                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                                <span>LinkedIn</span>
+                            </a>
+                            <a href="https://github.com/josedlucasdev" target="_blank" rel="noopener noreferrer" class="profile-link">
+                                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                                <span>GitHub</span>
+                            </a>
+                            <a href="mailto:jsdlcs266@gmail.com" class="profile-link">
                                 <i data-lucide="mail"></i>
-                                <a href="mailto:jsdlcs266@gmail.com">jsdlcs266@gmail.com</a>
-                            </div>
-                            <div class="quick-item">
-                                <i data-lucide="phone"></i>
-                                <a href="tel:+584243012119">+58 424 301 2119</a>
-                            </div>
-                            <div class="quick-item">
-                                <i data-lucide="globe"></i>
-                                <span data-i18n="about_languages">Español (Nativo o Bilingüe) | Inglés (Competencia Profesional Limitada)</span>
-                            </div>
+                                <span>Email</span>
+                            </a>
                         </div>
-                    </div>
+                    </aside>
+                </div>
 
-                    <div class="pillars-grid">
-                        <div class="pillar-card">
-                            <div class="pillar-icon cloud-theme"><i data-lucide="bot"></i></div>
-                            <h4 data-i18n="pillar_cloud_title">Arquitectura Cloud & AI</h4>
-                            <p data-i18n="pillar_cloud_desc">Diseño serverless, orquestación de AI Agents y pipelines RAG con Lambda, SQS, S3, Step Functions y Cognito.</p>
-                        </div>
-                        <div class="pillar-card">
-                            <div class="pillar-icon backend-theme"><i data-lucide="server"></i></div>
-                            <h4 data-i18n="pillar_back_title">Backend Robustness</h4>
-                            <p data-i18n="pillar_back_desc">Dominio experto en Laravel (Reverb / Sanctum), Node.js, Python, SQL Server (T-SQL) y FastAPI para APIs y flujos transaccionales de alta concurrencia.</p>
-                        </div>
-                        <div class="pillar-card">
-                            <div class="pillar-icon frontend-theme"><i data-lucide="layout"></i></div>
-                            <h4 data-i18n="pillar_front_title">Frontend & Mobile Dinámico</h4>
-                            <p data-i18n="pillar_front_desc">Creación de interfaces web y móviles reactivas de alto rendimiento con Vue 3, React, Astro, Ionic, Capacitor y Flutter.</p>
-                        </div>
-                        <div class="pillar-card">
-                            <div class="pillar-icon iot-theme"><i data-lucide="cpu"></i></div>
-                            <h4 data-i18n="pillar_iot_title">IoT & Event-Driven</h4>
-                            <p data-i18n="pillar_iot_desc">Implementación de protocolos en tiempo real (MQTT), flujos dirigidos por eventos e integración con hardware médico e industrial.</p>
-                        </div>
+                <!-- Horizontal KPI Strip -->
+                <div class="kpi-strip" aria-label="Métricas de impacto">
+                    <div class="kpi-item">
+                        <span class="kpi-number" data-prefix="+" data-target="12" data-suffix="">+12</span>
+                        <span class="kpi-label" data-i18n="metric_years">Años de experiencia</span>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-number kpi-accent" data-prefix="-" data-target="85" data-suffix="%">-85%</span>
+                        <span class="kpi-label" data-i18n="metric_backlog">Backlog de tickets</span>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-number" data-prefix="+" data-target="40" data-suffix="%">+40%</span>
+                        <span class="kpi-label" data-i18n="metric_efficiency">Eficiencia en respuesta</span>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-number" data-prefix="" data-target="35" data-suffix="%">35%</span>
+                        <span class="kpi-label" data-i18n="metric_ops">Optimización operativa</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Technical Stack Section -->
-        <section id="skills" class="section skills-section">
+        <!-- Case Studies Section -->
+        <section id="casos" class="section">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-tag" data-i18n="tag_skills">// Dominios Técnicos</span>
-                    <h2 class="section-title" data-i18n="title_skills">Stack Tecnológico & Herramientas</h2>
-                    <div class="title-underline"></div>
+                    <span class="section-eyebrow" data-i18n="tag_cases">CASOS DE ESTUDIO</span>
+                    <h2 class="section-title" data-i18n="title_cases">Impacto medido en producción</h2>
+                    <p class="section-subtitle" data-i18n="subtitle_cases">
+                        Arquitecturas diseñadas para resolver cuellos de botella reales con resultados cuantificables.
+                    </p>
                 </div>
 
-                <!-- Category Filters -->
-                <div class="skills-filter-container">
-                    <button class="filter-btn active" data-filter="all" data-i18n="filter_all">Todos</button>
-                    <button class="filter-btn" data-filter="ai" data-i18n="filter_ai">AI Agents & RAG</button>
-                    <button class="filter-btn" data-filter="cloud" data-i18n="filter_cloud">AWS & Cloud</button>
-                    <button class="filter-btn" data-filter="backend" data-i18n="filter_backend">Backend</button>
-                    <button class="filter-btn" data-filter="frontend" data-i18n="filter_frontend">Frontend & Mobile</button>
-                    <button class="filter-btn" data-filter="devops" data-i18n="filter_devops">DevOps & IoT</button>
-                </div>
-
-                <div class="skills-grid" id="skills-grid">
-                    <!-- AI Agents & RAG -->
-                    <div class="skill-card" data-category="ai cloud">
-                        <div class="skill-head">
-                            <i data-lucide="bot" class="skill-icon ai-color"></i>
-                            <span class="skill-name">AI Agents & Orchestration</span>
+                <div class="cases-grid">
+                    <!-- Featured Architecture Case with SVG Diagram -->
+                    <article class="case-card case-featured">
+                        <div class="case-header">
+                            <span class="case-tag" data-i18n="case_badge_ai">AI Agents &amp; Cloud Architecture</span>
+                            <span class="case-org">Techno Global Inc.</span>
                         </div>
-                        <span class="skill-badge" data-i18n="level_expert">Experto</span>
-                    </div>
-
-                    <div class="skill-card" data-category="ai cloud">
-                        <div class="skill-head">
-                            <i data-lucide="sparkles" class="skill-icon ai-color"></i>
-                            <span class="skill-name">RAG & Document Intelligence</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_expert">Experto</span>
-                    </div>
-
-                    <div class="skill-card" data-category="ai">
-                        <div class="skill-head">
-                            <i data-lucide="flame" class="skill-icon pytorch-color"></i>
-                            <span class="skill-name">PyTorch & Hugging Face (PEFT/LoRA)</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_advanced">Avanzado</span>
-                    </div>
-
-                    <div class="skill-card" data-category="ai">
-                        <div class="skill-head">
-                            <i data-lucide="brain" class="skill-icon ai-color"></i>
-                            <span class="skill-name">OpenAI API & LLM Fine-Tuning</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_expert">Experto</span>
-                    </div>
-
-                    <!-- AWS & Cloud Architecture -->
-                    <div class="skill-card" data-category="cloud">
-                        <div class="skill-head">
-                            <i data-lucide="box" class="skill-icon aws-color"></i>
-                            <span class="skill-name">AWS Lambda & Serverless</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_expert">Experto</span>
-                    </div>
-
-                    <div class="skill-card" data-category="cloud">
-                        <div class="skill-head">
-                            <i data-lucide="boxes" class="skill-icon aws-color"></i>
-                            <span class="skill-name">Serverless Compose (~80 Services)</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_expert">Experto</span>
-                    </div>
-
-                    <div class="skill-card" data-category="cloud">
-                        <div class="skill-head">
-                            <i data-lucide="share-2" class="skill-icon aws-color"></i>
-                            <span class="skill-name">AWS Step Functions</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_expert">Experto</span>
-                    </div>
-
-                    <div class="skill-card" data-category="cloud backend">
-                        <div class="skill-head">
-                            <i data-lucide="database" class="skill-icon aws-color"></i>
-                            <span class="skill-name">Amazon DynamoDB & Aurora</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_expert">Experto</span>
-                    </div>
-
-                    <div class="skill-card" data-category="cloud">
-                        <div class="skill-head">
-                            <i data-lucide="shield-check" class="skill-icon aws-color"></i>
-                            <span class="skill-name">Amazon Cognito & Auth</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_advanced">Avanzado</span>
-                    </div>
-
-                    <div class="skill-card" data-category="cloud">
-                        <div class="skill-head">
-                            <i data-lucide="mail-check" class="skill-icon aws-color"></i>
-                            <span class="skill-name">AWS SES & SQS (Event-Driven)</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_expert">Experto</span>
-                    </div>
-
-                    <div class="skill-card" data-category="cloud devops">
-                        <div class="skill-head">
-                            <i data-lucide="hard-drive" class="skill-icon aws-color"></i>
-                            <span class="skill-name">AWS S3 & Event Pipelines</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_expert">Experto</span>
-                    </div>
-
-                    <div class="skill-card" data-category="cloud devops">
-                        <div class="skill-head">
-                            <i data-lucide="key" class="skill-icon aws-color"></i>
-                            <span class="skill-name">AWS SSM Parameter Store</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_advanced">Avanzado</span>
-                    </div>
-
-                    <div class="skill-card" data-category="cloud ai">
-                        <div class="skill-head">
-                            <i data-lucide="scan" class="skill-icon aws-color"></i>
-                            <span class="skill-name">AWS Rekognition AI</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_advanced">Avanzado</span>
-                    </div>
-
-                    <!-- Backend & Databases -->
-                    <div class="skill-card" data-category="backend">
-                        <div class="skill-head">
-                            <i data-lucide="code-2" class="skill-icon laravel-color"></i>
-                            <span class="skill-name">Laravel (Sanctum / Spatie)</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_expert">Experto</span>
-                    </div>
-
-                    <div class="skill-card" data-category="backend">
-                        <div class="skill-head">
-                            <i data-lucide="file-json" class="skill-icon node-color"></i>
-                            <span class="skill-name">Node.js / Express</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_expert">Experto</span>
-                    </div>
-
-                    <div class="skill-card" data-category="backend ai">
-                        <div class="skill-head">
-                            <i data-lucide="terminal" class="skill-icon python-color"></i>
-                            <span class="skill-name">Python (Async & Boto3)</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_advanced">Avanzado</span>
-                    </div>
-
-                    <div class="skill-card" data-category="backend">
-                        <div class="skill-head">
-                            <i data-lucide="database" class="skill-icon mssql-color"></i>
-                            <span class="skill-name">SQL Server (Stored Procedures / T-SQL)</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_expert">Experto</span>
-                    </div>
-
-                    <div class="skill-card" data-category="backend">
-                        <div class="skill-head">
-                            <i data-lucide="database" class="skill-icon db-color"></i>
-                            <span class="skill-name">MySQL & PostgreSQL</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_expert">Experto</span>
-                    </div>
-
-                    <div class="skill-card" data-category="backend ai">
-                        <div class="skill-head">
-                            <i data-lucide="zap" class="skill-icon ai-color"></i>
-                            <span class="skill-name">FastAPI & Pydantic</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_advanced">Avanzado</span>
-                    </div>
-
-                    <div class="skill-card" data-category="backend devops">
-                        <div class="skill-head">
-                            <i data-lucide="radio" class="skill-icon node-color"></i>
-                            <span class="skill-name">WebSockets & Pusher Channels</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_advanced">Avanzado</span>
-                    </div>
-
-                    <div class="skill-card" data-category="backend">
-                        <div class="skill-head">
-                            <i data-lucide="zap" class="skill-icon laravel-color"></i>
-                            <span class="skill-name">Laravel 11 & Reverb (Real-time Engine)</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_expert">Experto</span>
-                    </div>
-
-                    <div class="skill-card" data-category="backend ai">
-                        <div class="skill-head">
-                            <i data-lucide="message-circle" class="skill-icon whatsapp-color"></i>
-                            <span class="skill-name">WhatsApp Multi-Tenant Bot (Baileys API)</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_expert">Experto</span>
-                    </div>
-
-                    <div class="skill-card" data-category="backend">
-                        <div class="skill-head">
-                            <i data-lucide="database" class="skill-icon db-color"></i>
-                            <span class="skill-name">Drizzle ORM & SQLite</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_advanced">Avanzado</span>
-                    </div>
-
-                    <!-- Frontend & Mobile -->
-                    <div class="skill-card" data-category="frontend">
-                        <div class="skill-head">
-                            <i data-lucide="layers" class="skill-icon vue-color"></i>
-                            <span class="skill-name">Vue.js (Vue 3 / Pinia / Vite)</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_expert">Experto</span>
-                    </div>
-
-                    <div class="skill-card" data-category="frontend">
-                        <div class="skill-head">
-                            <i data-lucide="rocket" class="skill-icon astro-color"></i>
-                            <span class="skill-name">Astro (SSG / Islands Architecture)</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_expert">Experto</span>
-                    </div>
-
-                    <div class="skill-card" data-category="frontend">
-                        <div class="skill-head">
-                            <i data-lucide="atom" class="skill-icon react-color"></i>
-                            <span class="skill-name">React & Radix UI Primitives</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_advanced">Avanzado</span>
-                    </div>
-
-                    <div class="skill-card" data-category="frontend">
-                        <div class="skill-head">
-                            <i data-lucide="cuboid" class="skill-icon threejs-color"></i>
-                            <span class="skill-name">Three.js (3D WebGL Visualization)</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_intermediate">Intermedio</span>
-                    </div>
-
-                    <div class="skill-card" data-category="frontend">
-                        <div class="skill-head">
-                            <i data-lucide="smartphone" class="skill-icon ionic-color"></i>
-                            <span class="skill-name">Ionic & Capacitor (iOS / Android)</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_expert">Experto</span>
-                    </div>
-
-                    <div class="skill-card" data-category="frontend">
-                        <div class="skill-head">
-                            <i data-lucide="shield" class="skill-icon angular-color"></i>
-                            <span class="skill-name">Angular & Angular Material</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_advanced">Avanzado</span>
-                    </div>
-
-                    <div class="skill-card" data-category="frontend">
-                        <div class="skill-head">
-                            <i data-lucide="braces" class="skill-icon js-color"></i>
-                            <span class="skill-name">JavaScript (ES6+)</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_expert">Experto</span>
-                    </div>
-
-                    <div class="skill-card" data-category="frontend">
-                        <div class="skill-head">
-                            <i data-lucide="palette" class="skill-icon ai-color"></i>
-                            <span class="skill-name">Tailwind CSS & Quasar</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_expert">Experto</span>
-                    </div>
-
-                    <div class="skill-card" data-category="frontend">
-                        <div class="skill-head">
-                            <i data-lucide="smartphone" class="skill-icon flutter-color"></i>
-                            <span class="skill-name">Flutter & Dart</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_intermediate">Intermedio</span>
-                    </div>
-
-                    <!-- DevOps & IoT -->
-                    <div class="skill-card" data-category="devops cloud">
-                        <div class="skill-head">
-                            <i data-lucide="git-branch" class="skill-icon devops-color"></i>
-                            <span class="skill-name">CI/CD (AWS CodeBuild & Bitbucket)</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_expert">Experto</span>
-                    </div>
-
-                    <div class="skill-card" data-category="devops">
-                        <div class="skill-head">
-                            <i data-lucide="package" class="skill-icon docker-color"></i>
-                            <span class="skill-name">Docker & Containerization</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_advanced">Avanzado</span>
-                    </div>
-
-                    <div class="skill-card" data-category="devops">
-                        <div class="skill-head">
-                            <i data-lucide="check-circle-2" class="skill-icon devops-color"></i>
-                            <span class="skill-name">E2E & Automated Testing (PyTest / Selenium)</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_advanced">Avanzado</span>
-                    </div>
-
-                    <div class="skill-card" data-category="devops">
-                        <div class="skill-head">
-                            <i data-lucide="radio" class="skill-icon iot-color"></i>
-                            <span class="skill-name">IoT MQTT Protocols</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_advanced">Avanzado</span>
-                    </div>
-
-                    <div class="skill-card" data-category="devops">
-                        <div class="skill-head">
-                            <i data-lucide="gauge" class="skill-icon iot-color"></i>
-                            <span class="skill-name">IoT Telemetry & Smart Sensor Alarms</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_expert">Experto</span>
-                    </div>
-
-                    <div class="skill-card" data-category="devops">
-                        <div class="skill-head">
-                            <i data-lucide="activity" class="skill-icon devops-color"></i>
-                            <span class="skill-name">Nagios & Zabbix</span>
-                        </div>
-                        <span class="skill-badge" data-i18n="level_advanced">Avanzado</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Featured Case Studies & Impact -->
-        <section id="impact" class="section impact-section">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-tag" data-i18n="tag_impact">// Casos de Éxito</span>
-                    <h2 class="section-title" data-i18n="title_impact">Logros Destacados de Alto Impacto</h2>
-                    <div class="title-underline"></div>
-                </div>
-
-                <div class="case-studies-grid">
-                    <!-- Case Study 1: AI Agents & RAG Orchestration -->
-                    <div class="case-card glass-panel">
-                        <div class="case-badge ai-badge" data-i18n="case_badge_ai">AI Agents & Cloud Architecture</div>
                         <h3 class="case-title" data-i18n="case_ai_title">Orquestación de AI Agents y Pipelines RAG en Cloud</h3>
                         <p class="case-desc" data-i18n="case_ai_desc">
-                            Diseño de infraestructura serverless (Lambda, SQS, S3) para agentes autónomos y pipelines de conocimiento enriquecido (RAG) que analizan contratos, normativas y manuales técnicos, transformando requerimientos no estructurados en reglas automatizadas para la nube.
+                            Infraestructura serverless event-driven (Lambda, SQS, S3) para agentes autónomos y pipelines RAG que analizan contratos, normativas y manuales técnicos, transformando requerimientos no estructurados en reglas automatizadas para la nube.
                         </p>
-                        <div class="case-stats">
-                            <div class="stat-item">
-                                <span class="stat-value">Zero Friction</span>
-                                <span class="stat-lbl" data-i18n="case_ai_stat1">Flujos de negocio autónomos</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-value">RAG Engine</span>
-                                <span class="stat-lbl" data-i18n="case_ai_stat2">Extracción y reglas en nube</span>
-                            </div>
-                        </div>
-                        <div class="case-tech">
-                            <span>AWS Lambda</span>
-                            <span>AI Agents</span>
-                            <span>RAG</span>
-                            <span>AWS SQS</span>
-                            <span>AWS S3</span>
-                        </div>
-                    </div>
 
-                    <!-- Case Study 2: Support Management -->
-                    <div class="case-card glass-panel">
-                        <div class="case-badge" data-i18n="case_badge_1">AWS Serverless Architecture</div>
-                        <h3 class="case-title" data-i18n="case_1_title">Transformación Serverless de Gestión de Soporte</h3>
-                        <p class="case-desc" data-i18n="case_1_desc">
-                            Diseño y despliegue de un ecosistema serverless event-driven en AWS para optimización del sistema de tickets de soporte al cliente.
-                        </p>
-                        <div class="case-stats">
-                            <div class="stat-item">
-                                <span class="stat-value">1,000 → 150</span>
-                                <span class="stat-lbl" data-i18n="case_1_stat1">Backlog de tickets en 1 mes</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-value">+40%</span>
-                                <span class="stat-lbl" data-i18n="case_1_stat2">Eficiencia en respuesta</span>
-                            </div>
-                        </div>
-                        <div class="case-tech">
-                            <span>AWS Lambda</span>
-                            <span>API Gateway</span>
-                            <span>SQS</span>
-                            <span>Vue.js</span>
-                        </div>
-                    </div>
+                        <!-- Clean Architecture SVG Diagram -->
+                        <div class="arch-diagram" aria-label="Diagrama de arquitectura: API Gateway hacia Lambda, SQS, AI Agent RAG y S3">
+                            <svg viewBox="0 0 640 86" role="img" aria-label="Flujo API Gateway a Lambda a SQS a RAG y S3" class="arch-svg">
+                                <defs>
+                                    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706" />
+                                    </marker>
+                                </defs>
+                                <!-- Nodes -->
+                                <rect x="4" y="18" width="102" height="50" rx="6" class="svg-node" />
+                                <text x="55" y="40" text-anchor="middle" class="svg-title">API Gateway</text>
+                                <text x="55" y="55" text-anchor="middle" class="svg-sub">REST / Auth</text>
 
-                    <!-- Case Study 3: Fintech & AI -->
-                    <div class="case-card glass-panel">
-                        <div class="case-badge fintech-badge" data-i18n="case_badge_2">Plataforma Fintech & IA</div>
-                        <h3 class="case-title" data-i18n="case_2_title">Plataforma de Préstamos Financieros & IA</h3>
+                                <rect x="138" y="18" width="96" height="50" rx="6" class="svg-node" />
+                                <text x="186" y="40" text-anchor="middle" class="svg-title">Lambda</text>
+                                <text x="186" y="55" text-anchor="middle" class="svg-sub">Orchestrator</text>
+
+                                <rect x="266" y="18" width="84" height="50" rx="6" class="svg-node" />
+                                <text x="308" y="40" text-anchor="middle" class="svg-title">SQS</text>
+                                <text x="308" y="55" text-anchor="middle" class="svg-sub">Event Queue</text>
+
+                                <rect x="382" y="18" width="122" height="50" rx="6" class="svg-node svg-node-accent" />
+                                <text x="443" y="40" text-anchor="middle" class="svg-title svg-title-accent">AI Agent / RAG</text>
+                                <text x="443" y="55" text-anchor="middle" class="svg-sub">Rules &amp; Context</text>
+
+                                <rect x="536" y="18" width="98" height="50" rx="6" class="svg-node" />
+                                <text x="585" y="40" text-anchor="middle" class="svg-title">S3 / Dynamo</text>
+                                <text x="585" y="55" text-anchor="middle" class="svg-sub">Knowledge</text>
+
+                                <!-- Arrows -->
+                                <line x1="106" y1="43" x2="134" y2="43" class="svg-arrow" marker-end="url(#arrow-amber)" />
+                                <line x1="234" y1="43" x2="262" y2="43" class="svg-arrow" marker-end="url(#arrow-amber)" />
+                                <line x1="350" y1="43" x2="378" y2="43" class="svg-arrow" marker-end="url(#arrow-amber)" />
+                                <line x1="504" y1="43" x2="532" y2="43" class="svg-arrow" marker-end="url(#arrow-amber)" />
+                            </svg>
+                        </div>
+
+                        <div class="case-footer">
+                            <div class="case-metrics">
+                                <span data-i18n="case_ai_stat1">Flujos autónomos sin fricción</span>
+                                <span class="metric-dot" aria-hidden="true">·</span>
+                                <span data-i18n="case_ai_stat2">Reglas cloud desde documentos</span>
+                            </div>
+                            <div class="tech-list">
+                                <span>AWS Lambda</span>
+                                <span>AI Agents</span>
+                                <span>RAG</span>
+                                <span>SQS</span>
+                                <span>S3</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Case 2: Fintech & Rekognition -->
+                    <article class="case-card">
+                        <div class="case-header">
+                            <span class="case-tag" data-i18n="case_badge_2">Fintech &amp; IA</span>
+                            <span class="case-org">CrediMinuto</span>
+                        </div>
+                        <h3 class="case-title" data-i18n="case_2_title">Plataforma de Préstamos &amp; Verificación KYC</h3>
                         <p class="case-desc" data-i18n="case_2_desc">
-                            Desarrollo en CrediMinuto de un sistema web altamente seguro para gestión crediticia integrando AWS Rekognition para verificación facial instantánea.
+                            Sistema web seguro para gestión crediticia integrando AWS Rekognition para verificación facial instantánea y automatización de flujos operativos bajo Scrum.
                         </p>
-                        <div class="case-stats">
-                            <div class="stat-item">
-                                <span class="stat-value">100%</span>
-                                <span class="stat-lbl" data-i18n="case_2_stat1">Automatización KYC</span>
+                        <div class="case-kpis">
+                            <div>
+                                <strong>100%</strong>
+                                <span data-i18n="case_2_stat1">Automatización KYC</span>
                             </div>
-                            <div class="stat-item">
-                                <span class="stat-value">Zero Manual</span>
-                                <span class="stat-lbl" data-i18n="case_2_stat2">Flujos mediante Google Sheets API</span>
+                            <div>
+                                <strong>Zero Manual</strong>
+                                <span data-i18n="case_2_stat2">Flujos Google Sheets API</span>
                             </div>
                         </div>
-                        <div class="case-tech">
+                        <div class="tech-list">
                             <span>Laravel</span>
                             <span>AWS Rekognition</span>
                             <span>JavaScript</span>
-                            <span>Scrum</span>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Case Study 4: Healthcare & IoT -->
-                    <div class="case-card glass-panel">
-                        <div class="case-badge health-badge" data-i18n="case_badge_3">HealthTech & IoT</div>
-                        <h3 class="case-title" data-i18n="case_3_title">Gestión Médica & Conectividad IoT</h3>
-                        <p class="case-desc" data-i18n="case_3_desc">
-                            Sistema de citas y sincronización en tiempo real de equipos médicos (Rayos X, Resonancias, Ultrasonidos) mediante REST APIs y protocolos JSON.
+                    <!-- Case 3: Serverless Support -->
+                    <article class="case-card">
+                        <div class="case-header">
+                            <span class="case-tag" data-i18n="case_badge_1">AWS Serverless</span>
+                            <span class="case-org">Techno Global Inc.</span>
+                        </div>
+                        <h3 class="case-title" data-i18n="case_1_title">Transformación Serverless de Gestión de Soporte</h3>
+                        <p class="case-desc" data-i18n="case_1_desc">
+                            Diseño y despliegue de un ecosistema serverless event-driven en AWS para optimizar el procesamiento y enrutamiento de tickets de soporte al cliente.
                         </p>
-                        <div class="case-stats">
-                            <div class="stat-item">
-                                <span class="stat-value">-40%</span>
-                                <span class="stat-lbl" data-i18n="case_3_stat1">Tiempo de respuesta SQL</span>
+                        <div class="case-kpis">
+                            <div>
+                                <strong class="kpi-accent">1,000 → 150</strong>
+                                <span data-i18n="case_1_stat1">Backlog en 1 mes</span>
                             </div>
-                            <div class="stat-item">
-                                <span class="stat-value">Real-time</span>
-                                <span class="stat-lbl" data-i18n="case_3_stat2">Comunicación de equipos</span>
+                            <div>
+                                <strong>+40%</strong>
+                                <span data-i18n="case_1_stat2">Eficiencia en respuesta</span>
                             </div>
                         </div>
-                        <div class="case-tech">
-                            <span>PHP / MySQL</span>
+                        <div class="tech-list">
+                            <span>API Gateway</span>
+                            <span>Lambda</span>
+                            <span>SQS</span>
+                            <span>Vue.js</span>
+                        </div>
+                    </article>
+
+                    <!-- Case 4: Healthcare & IoT -->
+                    <article class="case-card">
+                        <div class="case-header">
+                            <span class="case-tag" data-i18n="case_badge_3">HealthTech &amp; IoT</span>
+                            <span class="case-org">Ciac Salta</span>
+                        </div>
+                        <h3 class="case-title" data-i18n="case_3_title">Gestión Médica &amp; Conectividad de Equipos</h3>
+                        <p class="case-desc" data-i18n="case_3_desc">
+                            Sistema de citas y sincronización en tiempo real de equipos de diagnóstico (Rayos X, Resonancias, Ultrasonidos) mediante REST APIs y protocolos JSON.
+                        </p>
+                        <div class="case-kpis">
+                            <div>
+                                <strong>-40%</strong>
+                                <span data-i18n="case_3_stat1">Tiempo de respuesta SQL</span>
+                            </div>
+                            <div>
+                                <strong>Real-time</strong>
+                                <span data-i18n="case_3_stat2">Sincronización médica</span>
+                            </div>
+                        </div>
+                        <div class="tech-list">
+                            <span>PHP</span>
                             <span>REST APIs</span>
-                            <span>MQTT IoT</span>
-                            <span>Cache DB</span>
+                            <span>MQTT</span>
+                            <span>SQL Cache</span>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Experience Timeline Section -->
-        <section id="experience" class="section exp-section">
+        <!-- Experience Section -->
+        <section id="experiencia" class="section section-alt">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-tag" data-i18n="tag_exp">// Historial Laboral</span>
-                    <h2 class="section-title" data-i18n="title_exp">Experiencia Profesional</h2>
-                    <div class="title-underline"></div>
+                    <span class="section-eyebrow" data-i18n="tag_exp">TRAYECTORIA</span>
+                    <h2 class="section-title" data-i18n="title_exp">Experiencia profesional</h2>
+                    <p class="section-subtitle" data-i18n="subtitle_exp">
+                        Más de una década liderando arquitectura cloud, backends críticos e integración de producto.
+                    </p>
                 </div>
 
                 <div class="timeline">
-                    <!-- Item 1: Techno Global Inc (AWS Developer & AI Solutions) -->
-                    <div class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content glass-panel">
-                            <div class="exp-header">
-                                <div>
-                                    <h3 class="exp-role">AWS Developer / Cloud & AI Solutions Architect</h3>
-                                    <h4 class="exp-company">Techno Global Inc. <span class="exp-loc">• Estados Unidos (Remote)</span></h4>
-                                </div>
-                                <span class="exp-date">Feb 2023 - Presente (3 años 8 meses)</span>
-                            </div>
-                            <ul class="exp-bullet-list">
-                                <li data-i18n="exp1_b1">Orquestación de AI Agents y Arquitecturas Event-Driven en Cloud: Diseñé la arquitectura de soporte para agentes autónomos combinando servicios serverless de AWS (Lambda, SQS, S3) con frameworks modernos de orquestación, logrando pipelines asíncronos y resilientes que reaccionan a eventos del sistema y ejecutan flujos de negocio sin fricción humana.</li>
-                                <li data-i18n="exp1_b2">Procesamiento Inteligente de Documentos y Contexto Empresarial (RAG): Implementé arquitecturas de conocimiento enriquecido donde los agentes de IA analizan, clasifican y extraen parámetros operativos desde contratos, manuales técnicos y normativas regulatorias, traduciendo requerimientos no estructurados en reglas automatizadas para la nube.</li>
-                                <li data-i18n="exp1_b3">Diseño e Implementación de Arquitecturas Cloud: Diseñé e implementé arquitecturas Serverless escalables y de alta disponibilidad siguiendo los mejores patrones de la industria (AWS Well-Architected Framework), asegurando sistemas robustos preparados para el crecimiento.</li>
-                                <li data-i18n="exp1_b4">Integración y Ecosistemas de Datos: Integré con éxito funciones serverless con diversas fuentes de datos y aplicaciones externas, optimizando el flujo de información y mejorando la experiencia digital tanto de usuarios profesionales como de pacientes.</li>
-                                <li data-i18n="exp1_b5">Despliegue y Ciclo de Vida (CI/CD): Gestioné el despliegue y las pruebas de aplicaciones serverless utilizando el stack de herramientas de AWS, garantizando ciclos de entrega rápidos, seguros y con mínima fricción en entornos de producción.</li>
-                                <li data-i18n="exp1_b6">Optimización de Rendimiento y Costos: Lideré la optimización técnica de las aplicaciones serverless, logrando un equilibrio entre alto rendimiento y reducción de costos operativos, impactando directamente en la rentabilidad y eficiencia de la infraestructura.</li>
+                    <!-- Role 1 -->
+                    <article class="timeline-item">
+                        <div class="timeline-date">
+                            <span data-i18n="exp1_date">Feb 2023 — Presente</span>
+                            <small>Estados Unidos · Remote</small>
+                        </div>
+                        <div class="timeline-marker is-current" aria-hidden="true"></div>
+                        <div class="timeline-body">
+                            <h3 class="timeline-role">Serverless Developer · AWS &amp; AI Solutions</h3>
+                            <p class="timeline-company">Techno Global Inc.</p>
+                            <ul class="timeline-list">
+                                <li data-i18n="exp1_b1">Diseñé la arquitectura event-driven para agentes de IA autónomos (Lambda, SQS, S3), ejecutando flujos de negocio asíncronos y resilientes.</li>
+                                <li data-i18n="exp1_b2">Implementé pipelines RAG para clasificar y extraer reglas operativas desde contratos, manuales y normativas hacia la nube.</li>
+                                <li data-i18n="exp1_b3">Arquitecturas serverless bajo AWS Well-Architected Framework, optimizando rendimiento, CI/CD y costos operativos en producción.</li>
                             </ul>
-                            <div class="exp-tags">
-                                <span>AWS Lambda</span><span>AI Agents</span><span>RAG</span><span>AWS SQS</span><span>AWS S3</span><span>Step Functions</span><span>Amazon Cognito</span><span>Serverless Framework</span>
+                            <div class="tech-list">
+                                <span>AWS Lambda</span>
+                                <span>AI Agents</span>
+                                <span>RAG</span>
+                                <span>SQS</span>
+                                <span>Step Functions</span>
+                                <span>Cognito</span>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Item 2: Techno Global Inc (Full Stack / Laravel) -->
-                    <div class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content glass-panel">
-                            <div class="exp-header">
-                                <div>
-                                    <h3 class="exp-role">Desarrollador Web Full Stack | Laravel</h3>
-                                    <h4 class="exp-company">Techno Global Inc. <span class="exp-loc">• Estados Unidos (Remote)</span></h4>
-                                </div>
-                                <span class="exp-date">Feb 2023 - Abr 2023 (3 meses)</span>
-                            </div>
-                            <ul class="exp-bullet-list">
-                                <li data-i18n="exp_techno_laravel_b1">Desarrollo de Software de Alto Impacto: Creación de soluciones innovadoras utilizando un stack robusto: Laravel, Vue.js, JavaScript, Node.js y Serverless Framework. Diseñé y desplegué arquitecturas basadas en AWS API Gateway y Lambda functions.</li>
-                                <li data-i18n="exp_techno_laravel_b2">Integración y Despliegue Continuo (CI/CD): Liderazgo e implementación de flujos de CI/CD utilizando Bitbucket hacia instancias Amazon EC2, agilizando los ciclos de lanzamiento y reduciendo incidencias en producción.</li>
-                                <li data-i18n="exp_techno_laravel_b3">Colaboración Estratégica, Liderazgo y Adaptabilidad: Trabajo en entornos de alto rendimiento bajo metodologías ágiles (Scrum), comunicación técnica efectiva y rápida resolución de bloqueos técnicos complejos para garantizar la continuidad del negocio.</li>
+                    <!-- Role 2 -->
+                    <article class="timeline-item">
+                        <div class="timeline-date">
+                            <span data-i18n="exp_tl_date">Feb 2023 — Abr 2023</span>
+                            <small>Estados Unidos · Remote</small>
+                        </div>
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-body">
+                            <h3 class="timeline-role" data-i18n="exp_tl_role">Desarrollador Web Full Stack · Laravel</h3>
+                            <p class="timeline-company">Techno Global Inc.</p>
+                            <ul class="timeline-list">
+                                <li data-i18n="exp_tl_b1">Desarrollo de soluciones full stack con Laravel, Vue.js, Node.js y Serverless Framework (API Gateway + Lambda).</li>
+                                <li data-i18n="exp_tl_b2">Implementación de pipelines CI/CD en Bitbucket hacia Amazon EC2, acelerando despliegues y reduciendo incidencias.</li>
                             </ul>
-                            <div class="exp-tags">
-                                <span>Laravel</span><span>Vue.js</span><span>Node.js</span><span>AWS Lambda</span><span>API Gateway</span><span>Bitbucket CI/CD</span><span>Amazon EC2</span>
+                            <div class="tech-list">
+                                <span>Laravel</span>
+                                <span>Vue.js</span>
+                                <span>Node.js</span>
+                                <span>Bitbucket CI/CD</span>
+                                <span>EC2</span>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Item 3: Flambeau Capital Partners -->
-                    <div class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content glass-panel">
-                            <div class="exp-header">
-                                <div>
-                                    <h3 class="exp-role">Desarrollador Web Full Stack con PHP | Laravel & Mobile</h3>
-                                    <h4 class="exp-company">Flambeau Capital Partners <span class="exp-loc">• Argentina</span></h4>
-                                </div>
-                                <span class="exp-date">Ene 2021 - Ene 2023 (2 años 1 mes)</span>
-                            </div>
-                            <ul class="exp-bullet-list">
-                                <li data-i18n="exp2_b1">Liderazgo en el desarrollo de aplicaciones personalizadas de alta calidad con stack Laravel, JavaScript, Flutter y Dart, creando soluciones híbridas (web y móvil) robustas.</li>
-                                <li data-i18n="exp2_b2">Implementación de mejores prácticas de ingeniería de software (pruebas unitarias, CI/CD) e infraestructura con servidores Amazon EC2.</li>
-                                <li data-i18n="exp2_b3">Diseño de integraciones estratégicas y automatizadas con Google Calendar y Gmail API.</li>
+                    <!-- Role 3 -->
+                    <article class="timeline-item">
+                        <div class="timeline-date">
+                            <span data-i18n="exp2_date">Ene 2021 — Ene 2023</span>
+                            <small>Argentina</small>
+                        </div>
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-body">
+                            <h3 class="timeline-role" data-i18n="exp2_role">Desarrollador Full Stack · Laravel &amp; Mobile</h3>
+                            <p class="timeline-company">Flambeau Capital Partners</p>
+                            <ul class="timeline-list">
+                                <li data-i18n="exp2_b1">Liderazgo en aplicaciones híbridas (web y móvil) con Laravel, JavaScript, Flutter y Dart.</li>
+                                <li data-i18n="exp2_b2">Pruebas unitarias, CI/CD en Amazon EC2 e integraciones automatizadas con Google Calendar y Gmail API.</li>
                             </ul>
-                            <div class="exp-tags">
-                                <span>Laravel</span><span>Flutter</span><span>Dart</span><span>Amazon EC2</span><span>Bitbucket CI/CD</span><span>Google APIs</span>
+                            <div class="tech-list">
+                                <span>Laravel</span>
+                                <span>Flutter</span>
+                                <span>Dart</span>
+                                <span>EC2</span>
+                                <span>Google APIs</span>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Item 4: CrediMinuto -->
-                    <div class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content glass-panel">
-                            <div class="exp-header">
-                                <div>
-                                    <h3 class="exp-role">Desarrollador Web PHP | Laravel</h3>
-                                    <h4 class="exp-company">CrediMinuto <span class="exp-loc">• Argentina</span></h4>
-                                </div>
-                                <span class="exp-date">Sep 2020 - Ene 2021 (5 meses)</span>
-                            </div>
-                            <ul class="exp-bullet-list">
-                                <li data-i18n="exp3_b1">Desarrollo en Laravel y PHP de plataforma web fintech para gestión de préstamos, optimizada para manejar flujos críticos y seguros de datos financieros.</li>
-                                <li data-i18n="exp3_b2">Integración de AWS Rekognition para verificación de identidad y procesamiento de imágenes, y automatización de flujos con Google Sheets API bajo marco Scrum.</li>
+                    <!-- Role 4 -->
+                    <article class="timeline-item">
+                        <div class="timeline-date">
+                            <span data-i18n="exp3_date">Sep 2020 — Ene 2021</span>
+                            <small>Argentina</small>
+                        </div>
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-body">
+                            <h3 class="timeline-role" data-i18n="exp3_role">Desarrollador Web PHP · Laravel</h3>
+                            <p class="timeline-company">CrediMinuto</p>
+                            <ul class="timeline-list">
+                                <li data-i18n="exp3_b1">Desarrollo de plataforma fintech de gestión crediticia orientada a seguridad y alta confiabilidad de datos financieros.</li>
+                                <li data-i18n="exp3_b2">Integración de AWS Rekognition para verificación facial KYC y automatización de reportes con Google Sheets API.</li>
                             </ul>
-                            <div class="exp-tags">
-                                <span>Laravel</span><span>AWS Rekognition</span><span>Fintech</span><span>Google Sheets API</span><span>Scrum</span>
+                            <div class="tech-list">
+                                <span>Laravel</span>
+                                <span>AWS Rekognition</span>
+                                <span>Scrum</span>
+                                <span>Google Sheets API</span>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Item 5: Ciac Salta -->
-                    <div class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content glass-panel">
-                            <div class="exp-header">
-                                <div>
-                                    <h3 class="exp-role">Desarrollador PHP / IoT Integrator</h3>
-                                    <h4 class="exp-company">Ciac Salta <span class="exp-loc">• Argentina</span></h4>
-                                </div>
-                                <span class="exp-date">May 2019 - Jun 2020 (1 año 2 meses)</span>
-                            </div>
-                            <ul class="exp-bullet-list">
-                                <li data-i18n="exp4_b1">Papel clave en sistema integral de gestión de citas y servicios sanitarios (PHP, JavaScript, CSS3). Reducción del 40% en tiempo de respuesta del sistema con caché y optimización SQL.</li>
-                                <li data-i18n="exp4_b2">Integración exitosa de equipos médicos de diagnóstico (Rayos X, resonancia magnética y ultrasonidos) con el sistema a través de API REST y JSON.</li>
+                    <!-- Role 5 -->
+                    <article class="timeline-item">
+                        <div class="timeline-date">
+                            <span data-i18n="exp4_date">May 2019 — Jun 2020</span>
+                            <small>Argentina</small>
+                        </div>
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-body">
+                            <h3 class="timeline-role">Desarrollador PHP / IoT Integrator</h3>
+                            <p class="timeline-company">Ciac Salta</p>
+                            <ul class="timeline-list">
+                                <li data-i18n="exp4_b1">Sistema integral de citas y servicios médicos; reducción del 40% en tiempos de respuesta mediante caché y optimización SQL.</li>
+                                <li data-i18n="exp4_b2">Integración de equipos de diagnóstico (Rayos X, resonancia, ultrasonidos) vía REST APIs y JSON.</li>
                             </ul>
-                            <div class="exp-tags">
-                                <span>PHP</span><span>REST APIs</span><span>Healthcare</span><span>SQL Optimization</span>
+                            <div class="tech-list">
+                                <span>PHP</span>
+                                <span>REST APIs</span>
+                                <span>SQL Optimization</span>
+                                <span>MQTT</span>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Item 6: Bangueran & Gubernatti -->
-                    <div class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content glass-panel">
-                            <div class="exp-header">
-                                <div>
-                                    <h3 class="exp-role">Desarrollador Web Full Stack</h3>
-                                    <h4 class="exp-company">Bangueran & Gubernatti Group <span class="exp-loc">• Chile / Argentina</span></h4>
-                                </div>
-                                <span class="exp-date">Ene 2018 - May 2019 (1 año 5 meses)</span>
-                            </div>
-                            <ul class="exp-bullet-list">
-                                <li data-i18n="exp5_b1">Desarrollador web principal en plataforma 'Job Finder' (CakePHP, JavaScript, CSS3, REST APIs): reducción de 30% en tiempos de carga y aumento de 25% en registros.</li>
-                                <li data-i18n="exp5_b2">Desarrollo y optimización en Gubernatti Marketing Group de e-commerce y reservas (+40% tráfico SEO, +25% conversión móvil) y reducción de tiempos de respuesta en Laravel en 35%.</li>
+                    <!-- Role 6 -->
+                    <article class="timeline-item">
+                        <div class="timeline-date">
+                            <span data-i18n="exp5_date">Ene 2018 — May 2019</span>
+                            <small>Chile / Argentina</small>
+                        </div>
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-body">
+                            <h3 class="timeline-role" data-i18n="exp5_role">Desarrollador Web Full Stack</h3>
+                            <p class="timeline-company">Bangueran &amp; Gubernatti Group</p>
+                            <ul class="timeline-list">
+                                <li data-i18n="exp5_b1">Plataforma Job Finder (CakePHP, REST APIs): -30% tiempo de carga y +25% registros.</li>
+                                <li data-i18n="exp5_b2">E-commerce y reservas en Laravel: +40% tráfico SEO, +25% conversión móvil y -35% en tiempos de respuesta.</li>
                             </ul>
-                            <div class="exp-tags">
-                                <span>CakePHP</span><span>Laravel</span><span>WordPress</span><span>Bootstrap</span><span>E-commerce</span>
+                            <div class="tech-list">
+                                <span>CakePHP</span>
+                                <span>Laravel</span>
+                                <span>WordPress</span>
+                                <span>E-commerce</span>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Item 7: SibciGuarico & Ministerio de Educación -->
-                    <div class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content glass-panel">
-                            <div class="exp-header">
-                                <div>
-                                    <h3 class="exp-role">Full Stack Developer & Support Engineer</h3>
-                                    <h4 class="exp-company">SibciGuarico / Ministerio de Educación <span class="exp-loc">• Venezuela</span></h4>
-                                </div>
-                                <span class="exp-date">Mar 2014 - Ene 2018 (3 años 11 meses)</span>
-                            </div>
-                            <ul class="exp-bullet-list">
-                                <li data-i18n="exp6_b1">Diseño y desarrollo de sistemas ERP a medida (+30% eficiencia operativa), migración legacy a Laravel/Vue.js y soporte a SaaS de +10,000 usuarios en SibciGuarico.</li>
-                                <li data-i18n="exp6_b2">Scripts automatizados en Python y Bash (-40% tiempo de resolución de incidencias), monitoreo en tiempo real con Nagios y Zabbix y soporte de servidores en el Ministerio de Educación.</li>
+                    <!-- Role 7 -->
+                    <article class="timeline-item">
+                        <div class="timeline-date">
+                            <span data-i18n="exp6_date">Mar 2014 — Ene 2018</span>
+                            <small>Venezuela</small>
+                        </div>
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-body">
+                            <h3 class="timeline-role">Full Stack Developer &amp; Support Engineer</h3>
+                            <p class="timeline-company">SibciGuarico / Ministerio de Educación</p>
+                            <ul class="timeline-list">
+                                <li data-i18n="exp6_b1">Sistemas ERP a medida (+30% eficiencia operativa), migración legacy a Laravel/Vue.js y soporte a SaaS de +10,000 usuarios.</li>
+                                <li data-i18n="exp6_b2">Automatización en Python/Bash (-40% resolución de incidencias) y monitoreo continuo con Nagios y Zabbix.</li>
                             </ul>
-                            <div class="exp-tags">
-                                <span>Python</span><span>Bash</span><span>Nagios</span><span>Zabbix</span><span>Laravel</span><span>Vue.js</span><span>Linux</span>
+                            <div class="tech-list">
+                                <span>Python</span>
+                                <span>Bash</span>
+                                <span>Laravel</span>
+                                <span>Vue.js</span>
+                                <span>Nagios</span>
+                                <span>Zabbix</span>
                             </div>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Education & Certifications -->
-        <section id="education" class="section edu-section">
+        <!-- Stack & Domains Section (Compact Matrix) -->
+        <section id="stack" class="section">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-tag" data-i18n="tag_edu">// Formación & Certificados</span>
-                    <h2 class="section-title" data-i18n="title_edu">Educación y Credenciales</h2>
-                    <div class="title-underline"></div>
+                    <span class="section-eyebrow" data-i18n="tag_stack">DOMINIOS TÉCNICOS</span>
+                    <h2 class="section-title" data-i18n="title_stack">Stack &amp; arquitectura</h2>
+                    <p class="section-subtitle" data-i18n="subtitle_stack">
+                        Herramientas seleccionadas por confiabilidad, mantenibilidad y escala en producción.
+                    </p>
                 </div>
 
-                <div class="edu-grid">
-                    <div class="edu-card glass-panel">
-                        <div class="edu-icon"><i data-lucide="graduation-cap"></i></div>
-                        <div class="edu-details">
-                            <span class="edu-year">2012 - 2017</span>
-                            <h3 class="edu-degree" data-i18n="edu_title">Ingeniería Informática</h3>
-                            <h4 class="edu-school">Universidad Nacional Experimental de los Llanos Centrales 'Rómulo Gallegos'</h4>
-                            <p class="edu-desc" data-i18n="edu_desc">Título Profesional de Ingeniero en Informática con sólida base en ciencias de la computación, arquitectura de sistemas y desarrollo de software.</p>
+                <div class="stack-grid">
+                    <div class="stack-column">
+                        <div class="stack-head">
+                            <i data-lucide="sparkles"></i>
+                            <h3 data-i18n="stack_ai_title">AI Agents &amp; RAG</h3>
                         </div>
+                        <ul class="stack-list">
+                            <li>AI Agents &amp; Orchestration</li>
+                            <li>RAG &amp; Document Intelligence</li>
+                            <li>OpenAI API &amp; LLM Fine-Tuning</li>
+                            <li>PyTorch &amp; Hugging Face (PEFT/LoRA)</li>
+                            <li>AWS Rekognition AI</li>
+                            <li>WhatsApp Multi-Tenant Bots (Baileys)</li>
+                        </ul>
                     </div>
 
-                    <div class="edu-card glass-panel">
-                        <div class="edu-icon cert-icon"><i data-lucide="award"></i></div>
-                        <div class="edu-details">
-                            <span class="edu-year">Microsoft & LinkedIn</span>
-                            <h3 class="edu-degree" data-i18n="cert_1_title">Fundamentos Profesionales en Tecnología Sostenible</h3>
-                            <h4 class="edu-school" data-i18n="cert_1_issuer">Emitido por Microsoft & LinkedIn</h4>
-                            <p class="edu-desc" data-i18n="cert_1_desc">Certificación oficial orientada a prácticas de ingeniería de software sostenible, la eficiencia energética en cloud y la innovación verde.</p>
+                    <div class="stack-column">
+                        <div class="stack-head">
+                            <i data-lucide="cloud"></i>
+                            <h3 data-i18n="stack_cloud_title">AWS &amp; Serverless</h3>
                         </div>
+                        <ul class="stack-list">
+                            <li>AWS Lambda &amp; API Gateway</li>
+                            <li>Serverless Compose (~80 Services)</li>
+                            <li>AWS Step Functions &amp; SQS</li>
+                            <li>Amazon DynamoDB &amp; Aurora</li>
+                            <li>S3 Pipelines, SES &amp; SSM</li>
+                            <li>Amazon Cognito &amp; IAM</li>
+                        </ul>
                     </div>
 
-                    <div class="edu-card glass-panel">
-                        <div class="edu-icon cert-icon"><i data-lucide="shield-check"></i></div>
-                        <div class="edu-details">
-                            <span class="edu-year">LinkedIn Learning</span>
-                            <h3 class="edu-degree" data-i18n="cert_2_title">La Sostenibilidad como Oportunidad de Innovación</h3>
-                            <h4 class="edu-school" data-i18n="cert_2_issuer">Emitido por LinkedIn</h4>
-                            <p class="edu-desc" data-i18n="cert_2_desc">Estrategias de desarrollo de soluciones tecnológicas alineadas con la optimización de recursos y la sostenibilidad de procesos empresariales.</p>
+                    <div class="stack-column">
+                        <div class="stack-head">
+                            <i data-lucide="server"></i>
+                            <h3 data-i18n="stack_back_title">Backend &amp; Data</h3>
                         </div>
+                        <ul class="stack-list">
+                            <li>Laravel 11 (Reverb, Sanctum, Spatie)</li>
+                            <li>Node.js / Express &amp; WebSockets</li>
+                            <li>Python (Async, Boto3, FastAPI)</li>
+                            <li>SQL Server (T-SQL / Stored Proc.)</li>
+                            <li>MySQL, PostgreSQL &amp; SQLite</li>
+                            <li>Drizzle ORM &amp; Pusher Channels</li>
+                        </ul>
+                    </div>
+
+                    <div class="stack-column">
+                        <div class="stack-head">
+                            <i data-lucide="layers"></i>
+                            <h3 data-i18n="stack_front_title">Frontend, Mobile &amp; Ops</h3>
+                        </div>
+                        <ul class="stack-list">
+                            <li>Vue 3 (Pinia, Vite), Astro &amp; React</li>
+                            <li>Angular, Tailwind CSS &amp; Quasar</li>
+                            <li>Ionic, Capacitor &amp; Flutter / Dart</li>
+                            <li>Three.js (WebGL) &amp; ES6+</li>
+                            <li>Docker, CodeBuild &amp; Bitbucket CI/CD</li>
+                            <li>MQTT IoT, PyTest, Selenium, Zabbix</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Education & Credentials Row -->
+                <div class="edu-strip">
+                    <div class="edu-item">
+                        <span class="edu-year">2012 — 2017</span>
+                        <h4 data-i18n="edu_title">Ingeniería Informática</h4>
+                        <p>UNERG · Universidad Nacional Experimental 'Rómulo Gallegos'</p>
+                    </div>
+                    <div class="edu-item">
+                        <span class="edu-year">Microsoft &amp; LinkedIn</span>
+                        <h4 data-i18n="cert_1_title">Fundamentos Profesionales en Tecnología Sostenible</h4>
+                        <p data-i18n="cert_1_sub">Eficiencia energética en cloud e ingeniería sostenible</p>
+                    </div>
+                    <div class="edu-item">
+                        <span class="edu-year">LinkedIn Learning</span>
+                        <h4 data-i18n="cert_2_title">La Sostenibilidad como Oportunidad de Innovación</h4>
+                        <p data-i18n="cert_2_sub">Optimización de recursos y procesos empresariales</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Contact Section -->
-        <section id="contact" class="section contact-section">
+        <section id="contacto" class="section section-alt">
             <div class="container">
-                <div class="section-header">
-                    <span class="section-tag" data-i18n="tag_contact">// Hablemos</span>
-                    <h2 class="section-title" data-i18n="title_contact">Iniciemos un Proyecto Juntos</h2>
-                    <div class="title-underline"></div>
-                </div>
-
                 <div class="contact-grid">
-                    <div class="contact-info-card glass-panel">
-                        <h3 data-i18n="contact_heading">¿Tienes una oportunidad o un desafío técnico?</h3>
-                        <p data-i18n="contact_subheading">Estoy disponible para liderar arquitecturas Serverless en AWS, proyectos de IA / AI Agents y plataformas Full Stack de alto impacto.</p>
+                    <div class="contact-info">
+                        <span class="section-eyebrow" data-i18n="tag_contact">CONTACTO</span>
+                        <h2 class="section-title" data-i18n="title_contact">¿Tienes un desafío técnico o un rol senior?</h2>
+                        <p class="contact-desc" data-i18n="contact_subheading">
+                            Disponible para liderar arquitecturas AWS Serverless, proyectos de AI Agents / RAG y plataformas Full Stack de alto impacto.
+                        </p>
 
-                        <div class="contact-channels">
-                            <div class="channel-item">
-                                <div class="channel-icon"><i data-lucide="mail"></i></div>
-                                <div class="channel-info">
-                                    <span class="channel-label">Email</span>
-                                    <a href="mailto:jsdlcs266@gmail.com" class="channel-link" id="email-text">jsdlcs266@gmail.com</a>
-                                </div>
-                                <button class="copy-btn" id="copy-email-btn" title="Copiar Email">
+                        <div class="channel-list">
+                            <div class="channel-row">
+                                <i data-lucide="mail"></i>
+                                <a href="mailto:jsdlcs266@gmail.com">jsdlcs266@gmail.com</a>
+                                <button type="button" class="copy-btn" id="copy-email-btn" title="Copiar email" aria-label="Copiar correo electrónico">
                                     <i data-lucide="copy"></i>
                                 </button>
                             </div>
-
-                            <div class="channel-item">
-                                <div class="channel-icon"><i data-lucide="phone-call"></i></div>
-                                <div class="channel-info">
-                                    <span class="channel-label">WhatsApp / Phone</span>
-                                    <a href="https://wa.me/584243012119" target="_blank" rel="noopener" class="channel-link">+58 424 301 2119</a>
-                                </div>
+                            <div class="channel-row">
+                                <i data-lucide="phone"></i>
+                                <a href="https://wa.me/584243012119" target="_blank" rel="noopener noreferrer">+58 424 301 2119 (WhatsApp)</a>
                             </div>
-
-                            <div class="channel-item">
-                                <div class="channel-icon"><i data-lucide="linkedin"></i></div>
-                                <div class="channel-info">
-                                    <span class="channel-label">LinkedIn</span>
-                                    <a href="https://www.linkedin.com/in/josedlucasdev" target="_blank" rel="noopener" class="channel-link">linkedin.com/in/josedlucasdev</a>
-                                </div>
+                            <div class="channel-row">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                                <a href="https://www.linkedin.com/in/josedlucasdev" target="_blank" rel="noopener noreferrer">linkedin.com/in/josedlucasdev</a>
                             </div>
-
-                            <div class="channel-item">
-                                <div class="channel-icon"><i data-lucide="map-pin"></i></div>
-                                <div class="channel-info">
-                                    <span class="channel-label" data-i18n="label_location">Ubicación</span>
-                                    <span class="channel-text">Maracay, Edo. Aragua, Venezuela (GMT-4)</span>
-                                </div>
+                            <div class="channel-row">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                                <a href="https://github.com/josedlucasdev" target="_blank" rel="noopener noreferrer">github.com/josedlucasdev</a>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Contact Form Simulation -->
-                    <form class="contact-form glass-panel" id="contact-form">
-                        <div class="form-group">
-                            <label for="form-name" data-i18n="form_name">Nombre Completo</label>
-                            <input type="text" id="form-name" required placeholder="Ej. Alex Morgan">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="form-email" data-i18n="form_email">Correo Electrónico</label>
-                            <input type="email" id="form-email" required placeholder="alex@empresa.com">
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="form-name" data-i18n="form_name">Nombre</label>
+                                <input type="text" id="form-name" required placeholder="Alex Morgan">
+                            </div>
+                            <div class="form-group">
+                                <label for="form-email" data-i18n="form_email">Correo</label>
+                                <input type="email" id="form-email" required placeholder="alex@empresa.com">
+                            </div>
                         </div>
 
                         <div class="form-group">
                             <label for="form-subject" data-i18n="form_subject">Asunto</label>
-                            <input type="text" id="form-subject" required placeholder="Propuesta de proyecto / Rol Senior AWS">
+                            <input type="text" id="form-subject" required placeholder="Rol Senior AWS / Propuesta de arquitectura">
                         </div>
 
                         <div class="form-group">
                             <label for="form-message" data-i18n="form_message">Mensaje</label>
-                            <textarea id="form-message" rows="4" required placeholder="Describe brevemente tus necesidades técnicas..."></textarea>
+                            <textarea id="form-message" rows="4" required placeholder="Cuéntame brevemente sobre el proyecto o la posición..."></textarea>
                         </div>
 
-                        <button type="submit" class="btn btn-primary btn-block" id="form-submit-btn">
+                        <button type="submit" class="btn btn-amber btn-block" id="form-submit-btn">
                             <i data-lucide="send"></i>
-                            <span data-i18n="form_send_btn">Enviar Mensaje</span>
+                            <span data-i18n="form_send_btn">Preparar mensaje por email</span>
                         </button>
+                        <p class="form-note" data-i18n="form_note">
+                            Al enviar, se abrirá tu cliente de correo con el mensaje listo para enviar a jsdlcs266@gmail.com.
+                        </p>
                     </form>
                 </div>
             </div>
@@ -942,28 +683,25 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container footer-content">
-            <div class="footer-left">
-                <a href="#hero" class="logo">
-                    <span class="logo-accent">&lt;</span>JDL<span class="logo-accent">/&gt;</span>
-                </a>
-                <p data-i18n="footer_copy">© 2026 José D'lucas. Cloud & AI Solutions Architect | Senior Full Stack Engineer.</p>
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="brand-name">José D'lucas</span>
+                <span class="brand-dot" aria-hidden="true"></span>
+                <p data-i18n="footer_copy">© 2026 José D'lucas · Senior Serverless &amp; Full Stack Developer</p>
             </div>
-            
-            <div class="footer-socials">
-                <a href="https://www.linkedin.com/in/josedlucasdev" target="_blank" rel="noopener" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+            <div class="footer-links">
+                <a href="https://www.linkedin.com/in/josedlucasdev" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+                <a href="https://github.com/josedlucasdev" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg></a>
                 <a href="mailto:jsdlcs266@gmail.com" aria-label="Email"><i data-lucide="mail"></i></a>
-                <a href="https://wa.me/584243012119" target="_blank" rel="noopener" aria-label="WhatsApp"><i data-lucide="message-square"></i></a>
             </div>
         </div>
     </footer>
 
-    <!-- Toast Notification for Copy / Form -->
-    <div id="toast" class="toast hidden">
-        <span id="toast-message">Copiado al portapapeles</span>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite">
+        <span id="toast-message"></span>
     </div>
 
-    <!-- Main JavaScript Logic -->
     <script src="script.js"></script>
 </body>
 </html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://josedlucasdev.github.io/portafilo/sitemap.xml
